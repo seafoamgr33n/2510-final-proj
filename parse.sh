@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Reset/clear output file
+: > userpassoutput.txt
+
 #for all of the lines in the file that is input/piped in
 while read -r LINE
 do

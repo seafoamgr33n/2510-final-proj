@@ -39,7 +39,7 @@ else
 fi
 
 # ---------- Check Licensing ----------
-sudo bash ./licensing.sh
+bash ./licensing.sh
 
 
 # -------------------- MAIN MENU --------------------
@@ -58,7 +58,7 @@ while (true); do
 		clear
 		echo "Migrating"
 		bash ./find_faculty.sh
-		sudo bash ./parse.sh "./parsed_faculty_staff.txt"
+		bash ./parse.sh "./parsed_faculty_staff.txt"
 		rm ./parsed_faculty_staff.txt
 		rm ./raw.txt
 	elif [[ $selection =~ ^[2]*$ ]]; then

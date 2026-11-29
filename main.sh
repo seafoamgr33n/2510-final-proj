@@ -58,14 +58,15 @@ while (true); do
 		clear
 		echo "Migrating"
 		bash ./find_faculty.sh
-		sudo bash ./mkuser.sh "./parsed_faculty_staff.txt"
+		sudo bash ./parse.sh "./parsed_faculty_staff.txt"
 		rm ./parsed_faculty_staff.txt
+		rm ./raw.txt
 	elif [[ $selection =~ ^[2]*$ ]]; then
 		clear
 		read -p "Enter the first name: " name1
         read -p "Enter the last name: " name2
 		echo "Adding User"
-		sudo bash ./add_user.sh $name1 $name2
+		sudo bash ./makeuser.sh $name1 $name2
 	elif [[ $selection =~ ^[3]*$ ]]; then
 		echo "Exiting"
 	exit 0

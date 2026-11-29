@@ -9,6 +9,6 @@ do
 	#extract lastname from a line into a var
 	LAST=$( echo $LINE | awk '{ print $2 }' )
 
-	sudo bash ./makeuser.sh "$FIRST" "$LAST" # call makeuser
+	bash ./makeuser.sh "$FIRST" "$LAST" # call makeuser
 
 done < "$1"

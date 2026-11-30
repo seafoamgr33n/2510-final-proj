@@ -39,14 +39,14 @@ else
 fi
 
 # ---------- Check Licensing ----------
-sudo bash ./licensing.sh
+bash ./licensing.sh
 
 
 # -------------------- MAIN MENU --------------------
 # Menu Array
 MAIN_MENU=("1. Migrate Users"	# Scrape and instantiate all users from web page
-           "2. Add User"	# Manually name and add a user
-           "3. Exit")		# Leave
+           "2. Add User"		# Manually name and add a user
+           "3. Exit")			# Leave
 
 # Input Loop
 while (true); do
@@ -58,20 +58,19 @@ while (true); do
 		clear
 		echo "Migrating"
 		bash ./find_faculty.sh
-		sudo bash ./mkuser.sh "./parsed_faculty_staff.txt"
+		bash ./parse.sh "./parsed_faculty_staff.txt"
 		rm ./parsed_faculty_staff.txt
+		rm ./raw.txt
 	elif [[ $selection =~ ^[2]*$ ]]; then
 		clear
 		read -p "Enter the first name: " name1
         read -p "Enter the last name: " name2
 		echo "Adding User"
-		sudo bash ./add_user.sh $name1 $name2
+		sudo bash ./makeuser.sh $name1 $name2
 	elif [[ $selection =~ ^[3]*$ ]]; then
 		echo "Exiting"
-	exit 1
+	exit 0
 		else
 		echo "Please choose a list item [1 - ${#MAIN_MENU[@]}]"
 	fi
 done
-
-exit 0

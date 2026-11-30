@@ -44,7 +44,7 @@ On the first run, the program asks for the license key. Type the 16 digits and p
 ## Menu
 
 Choose an option from the menu.
-1. Migrate users: download the faculty page, read the names, and create an account for each person.
+1. Migrate users: download the faculty page, read the names, and create an account for each person. If a user already exists, their password will be regenerated.
 2. Add user: type a first name and a last name, and the program creates one account.
 3. Exit
    
@@ -52,7 +52,7 @@ Choose an option from the menu.
 Accounts use the same format every time. For example, Jane Doe gets:
 
 + Username: jane.doe
-+ Password: janedoeHALBERD
++ Password: Base64 (excluded /,+,=) length 12. 
 ## Success Check
 Go to switch user in Ubuntu or log out.
 
@@ -61,7 +61,7 @@ If the account exists, the system shows its user ID.
 + Permission denied: run chmod +x *.sh.
 + Run as root: start the program with sudo.
 + Invalid license key: enter the key from the email again.
-+ No names found: check the internet connection.# User Migration Manual
++ Migrate option runs but does nothing/No names found: It is possible that there was an issue reaching the faculty page, attempt the migration again and check results. Otherwise, check the internet connection of the device. Curl must have access to pull faculty names.
 
 # Halberd Technologies Faculty Account Tool: User Manual
 

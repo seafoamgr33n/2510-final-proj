@@ -10,12 +10,9 @@ USER="$FIRST.$LAST"
 # PASS="${FIRST}${LAST}HALBERD"
 
 # randomly generate a list of 12 numbers.
-LIST=($(shuf -i 0-9 -n 12))
-PASS=""
-
-for E in "${LIST[@]}"; do
-	PASS+="$E" # append to password
-done
+# Shuf was only creating len 10, brute-forcable
+# Line gets base64 rand and removes (/,+,=)
+PASS="$(openssl rand -base64 24 | tr -dc 'a-z-A-Z0-9' | head -c 12)"
 
 echo "Creating user with user $USER and randomly generated password output to userpassoutput.txt "
 echo "USERNAME: $USER PASSWORD: $PASS" >> userpassoutput.txt
